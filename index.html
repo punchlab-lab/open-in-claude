@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Opening Claude</title>
+<style>
+body{font:17px/1.5 system-ui,sans-serif;max-width:34rem;margin:18vh auto;padding:0 1.25rem;color-scheme:light dark}
+a{display:inline-block;margin:1rem 0;padding:.6rem 1.1rem;border:1px solid;border-radius:.5rem;color:inherit;text-decoration:none}
+a[hidden]{display:none}
+#q{opacity:.7;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<h1 id="t">Opening Claude…</h1>
+<p id="m">If nothing happens, use this button. You can close this tab afterwards.</p>
+<a id="go" hidden>Open in Claude</a>
+<p id="q"></p>
+<script>
+// Some apps remove links that open another app. This page passes a text on to the Claude desktop app.
+// The text comes after the # in the address: browsers never send that part to a server,
+// and the Content-Security-Policy above stops this page from loading or posting anything elsewhere.
+const p = new URLSearchParams(location.hash.slice(1).replace(/\+/g, '%2B'));
+const q = p.get('q') || '', folder = p.get('folder') || '';
+const $ = id => document.getElementById(id);
+if (!q) {
+  $('t').textContent = 'Nothing to open';
+  $('m').textContent = 'This page only works from a link that carries a text.';
+} else {
+  const link = 'claude://code/new?q=' + encodeURIComponent(q) + (folder ? '&folder=' + encodeURIComponent(folder) : '');
+  $('go').href = link;
+  $('go').hidden = false;
+  $('q').textContent = q;
+  location.href = link;
+}
+</script>
+</body>
+</html>
