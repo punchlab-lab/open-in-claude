@@ -16,7 +16,7 @@ a[hidden]{display:none}
 </head>
 <body>
 <h1 id="t">Opening Claude…</h1>
-<p id="m">If nothing happens, use this button. You can close this tab afterwards.</p>
+<p id="m">If nothing happens, use this button. This tab closes by itself afterwards.</p>
 <a id="go" hidden>Open in Claude</a>
 <p id="q"></p>
 <script>
@@ -34,6 +34,11 @@ if (!q) {
   $('go').href = link;
   $('go').hidden = false;
   $('q').textContent = q;
+  // Close this tab once it has done its job: it lost the focus (to the browser's question or to
+  // Claude) and got it back. Closing any earlier could cancel the browser's question.
+  let left = false;
+  addEventListener('blur', () => { left = true; });
+  addEventListener('focus', () => { if (left) setTimeout(() => window.close(), 800); });
   location.href = link;
 }
 </script>
